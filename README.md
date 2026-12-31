@@ -4,6 +4,8 @@ A command-line tool and a graphical interface (CustomTkinter) for downloading
 YouTube videos with resolution selection, plus audio with automatic
 conversion to mp3. Built on top of the `yt-dlp` library.
 
+There is also a native **Android app** — see [Android](#android).
+
 ## Folder contents
 
 | File                  | Purpose                                                     |
@@ -14,6 +16,7 @@ conversion to mp3. Built on top of the `yt-dlp` library.
 | `install_macos.sh`    | macOS installer (ffmpeg, python, dependencies, PATH)          |
 | `install_windows.ps1` | Windows installer (ffmpeg, python, dependencies, PATH)        |
 | `build_exe.bat`       | Builds a standalone `ytdl_gui.exe` on Windows (see below)     |
+| `android/`            | Android app (Kotlin, Jetpack Compose)                         |
 
 ## Quick install
 
@@ -72,6 +75,46 @@ Plus install `ffmpeg` separately (needed for merging video+audio and mp3
 conversion):
 - macOS: `brew install ffmpeg`
 - Windows: `winget install -e --id Gyan.FFmpeg`
+
+## Android
+
+A standalone app: it bundles `yt-dlp`, Python and `ffmpeg`, so nothing else
+needs to be installed on the phone. The interface is in Russian.
+
+- Video (mp4) up to the best available quality, or 1080p / 720p / 480p / 360p
+- Audio only (mp3)
+- Accepts links from the "Share" menu of YouTube or a browser
+- Downloads keep running in the background, with progress and a cancel button
+  in the notification
+- Updates `yt-dlp` by itself once a day, and on errors such as HTTP 403
+- Saves files to `Download/YouTube Downloader`
+
+**Requirements:** Android 10 or newer, 64-bit ARM (arm64-v8a).
+
+### Install
+
+1. Download `YT-Downloader-arm64.apk` from the
+   [Releases page](https://github.com/Denchik117/YouTube_downloader/releases/latest).
+2. Open it on the phone and allow installation from this source.
+3. Start the app and wait a few seconds while it unpacks on first launch.
+
+Single videos only: playlist and channel links are rejected with a message.
+
+### Build from source
+
+Needs JDK 17 or 21 and the Android SDK (platform 35). Set `ANDROID_HOME`, or
+put `sdk.dir=/path/to/sdk` into `android/local.properties`.
+
+```bash
+cd android
+./gradlew :app:assembleRelease
+```
+
+The APKs appear in `android/app/build/outputs/apk/release/`. They are signed
+with your local debug key, so they can't be installed over the APK from
+Releases; uninstall that one first.
+
+Built on [youtubedl-android](https://github.com/yausername/youtubedl-android).
 
 ## Usage
 
